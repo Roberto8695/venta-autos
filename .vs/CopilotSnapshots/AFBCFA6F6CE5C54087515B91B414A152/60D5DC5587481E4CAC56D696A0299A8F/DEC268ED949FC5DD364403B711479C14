@@ -1,0 +1,290 @@
+﻿namespace RegistroVentasAutos
+{
+    partial class FormTodasVentas
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.DataGridView dgvVentas;
+        private System.Windows.Forms.Label lblTitulo;
+        private System.Windows.Forms.Button btnCerrar;
+        private System.Windows.Forms.Button btnActualizar;
+        private System.Windows.Forms.GroupBox gbFiltros;
+        private System.Windows.Forms.DateTimePicker dtpDesde;
+        private System.Windows.Forms.DateTimePicker dtpHasta;
+        private System.Windows.Forms.Label lblDesde;
+        private System.Windows.Forms.Label lblHasta;
+        private System.Windows.Forms.Button btnFiltrar;
+        private System.Windows.Forms.Button btnLimpiarFiltros;
+        private System.Windows.Forms.Label lblTotalVentas;
+        private System.Windows.Forms.Label lblMontoTotal;
+        private System.Windows.Forms.Panel pnlResumen;
+        private System.Windows.Forms.Label lblGananciaTotal;
+        private System.Windows.Forms.Label lblPorcentajeGanancia;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _context?.Dispose();
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.lblTitulo = new System.Windows.Forms.Label();
+            this.dgvVentas = new System.Windows.Forms.DataGridView();
+            this.gbFiltros = new System.Windows.Forms.GroupBox();
+            this.btnLimpiarFiltros = new System.Windows.Forms.Button();
+            this.btnFiltrar = new System.Windows.Forms.Button();
+            this.dtpHasta = new System.Windows.Forms.DateTimePicker();
+            this.dtpDesde = new System.Windows.Forms.DateTimePicker();
+            this.lblHasta = new System.Windows.Forms.Label();
+            this.lblDesde = new System.Windows.Forms.Label();
+            this.btnActualizar = new System.Windows.Forms.Button();
+            this.btnCerrar = new System.Windows.Forms.Button();
+            this.lblTotalVentas = new System.Windows.Forms.Label();
+            this.lblMontoTotal = new System.Windows.Forms.Label();
+            this.pnlResumen = new System.Windows.Forms.Panel();
+            this.lblGananciaTotal = new System.Windows.Forms.Label();
+            this.lblPorcentajeGanancia = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVentas)).BeginInit();
+            this.gbFiltros.SuspendLayout();
+            this.pnlResumen.SuspendLayout();
+            this.SuspendLayout();
+            
+            // 
+            // lblTitulo
+            // 
+            this.lblTitulo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTitulo.Location = new System.Drawing.Point(0, 0);
+            this.lblTitulo.Name = "lblTitulo";
+            this.lblTitulo.Size = new System.Drawing.Size(1000, 40);
+            this.lblTitulo.TabIndex = 0;
+            this.lblTitulo.Text = "Todas las Ventas Registradas";
+            this.lblTitulo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            
+            // 
+            // gbFiltros
+            // 
+            this.gbFiltros.Controls.Add(this.btnLimpiarFiltros);
+            this.gbFiltros.Controls.Add(this.btnFiltrar);
+            this.gbFiltros.Controls.Add(this.dtpHasta);
+            this.gbFiltros.Controls.Add(this.dtpDesde);
+            this.gbFiltros.Controls.Add(this.lblHasta);
+            this.gbFiltros.Controls.Add(this.lblDesde);
+            this.gbFiltros.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.gbFiltros.Location = new System.Drawing.Point(12, 50);
+            this.gbFiltros.Name = "gbFiltros";
+            this.gbFiltros.Size = new System.Drawing.Size(976, 80);
+            this.gbFiltros.TabIndex = 1;
+            this.gbFiltros.TabStop = false;
+            this.gbFiltros.Text = "Filtros";
+            
+            // 
+            // lblDesde
+            // 
+            this.lblDesde.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblDesde.Location = new System.Drawing.Point(20, 30);
+            this.lblDesde.Name = "lblDesde";
+            this.lblDesde.Size = new System.Drawing.Size(50, 20);
+            this.lblDesde.TabIndex = 0;
+            this.lblDesde.Text = "Desde:";
+            this.lblDesde.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            
+            // 
+            // lblHasta
+            // 
+            this.lblHasta.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblHasta.Location = new System.Drawing.Point(250, 30);
+            this.lblHasta.Name = "lblHasta";
+            this.lblHasta.Size = new System.Drawing.Size(50, 20);
+            this.lblHasta.TabIndex = 1;
+            this.lblHasta.Text = "Hasta:";
+            this.lblHasta.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            
+            // 
+            // dtpDesde
+            // 
+            this.dtpDesde.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.dtpDesde.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDesde.Location = new System.Drawing.Point(80, 30);
+            this.dtpDesde.Name = "dtpDesde";
+            this.dtpDesde.Size = new System.Drawing.Size(120, 21);
+            this.dtpDesde.TabIndex = 2;
+            
+            // 
+            // dtpHasta
+            // 
+            this.dtpHasta.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.dtpHasta.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpHasta.Location = new System.Drawing.Point(310, 30);
+            this.dtpHasta.Name = "dtpHasta";
+            this.dtpHasta.Size = new System.Drawing.Size(120, 21);
+            this.dtpHasta.TabIndex = 3;
+            
+            // 
+            // btnFiltrar
+            // 
+            this.btnFiltrar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnFiltrar.Location = new System.Drawing.Point(470, 28);
+            this.btnFiltrar.Name = "btnFiltrar";
+            this.btnFiltrar.Size = new System.Drawing.Size(80, 25);
+            this.btnFiltrar.TabIndex = 4;
+            this.btnFiltrar.Text = "Filtrar";
+            this.btnFiltrar.UseVisualStyleBackColor = true;
+            this.btnFiltrar.Click += new System.EventHandler(this.btnFiltrar_Click);
+            
+            // 
+            // btnLimpiarFiltros
+            // 
+            this.btnLimpiarFiltros.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnLimpiarFiltros.Location = new System.Drawing.Point(570, 28);
+            this.btnLimpiarFiltros.Name = "btnLimpiarFiltros";
+            this.btnLimpiarFiltros.Size = new System.Drawing.Size(100, 25);
+            this.btnLimpiarFiltros.TabIndex = 5;
+            this.btnLimpiarFiltros.Text = "Limpiar Filtros";
+            this.btnLimpiarFiltros.UseVisualStyleBackColor = true;
+            this.btnLimpiarFiltros.Click += new System.EventHandler(this.btnLimpiarFiltros_Click);
+            
+            // 
+            // dgvVentas
+            // 
+            this.dgvVentas.AllowUserToAddRows = false;
+            this.dgvVentas.AllowUserToDeleteRows = false;
+            this.dgvVentas.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvVentas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvVentas.Location = new System.Drawing.Point(12, 140);
+            this.dgvVentas.MultiSelect = false;
+            this.dgvVentas.Name = "dgvVentas";
+            this.dgvVentas.ReadOnly = true;
+            this.dgvVentas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvVentas.Size = new System.Drawing.Size(976, 350);
+            this.dgvVentas.TabIndex = 2;
+            
+            // 
+            // pnlResumen
+            // 
+            this.pnlResumen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(248)))), ((int)(((byte)(255)))));
+            this.pnlResumen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlResumen.Controls.Add(this.lblGananciaTotal);
+            this.pnlResumen.Controls.Add(this.lblPorcentajeGanancia);
+            this.pnlResumen.Controls.Add(this.lblTotalVentas);
+            this.pnlResumen.Controls.Add(this.lblMontoTotal);
+            this.pnlResumen.Location = new System.Drawing.Point(12, 500);
+            this.pnlResumen.Name = "pnlResumen";
+            this.pnlResumen.Size = new System.Drawing.Size(976, 70);
+            this.pnlResumen.TabIndex = 3;
+            
+            // 
+            // lblTotalVentas
+            // 
+            this.lblTotalVentas.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblTotalVentas.Location = new System.Drawing.Point(10, 10);
+            this.lblTotalVentas.Name = "lblTotalVentas";
+            this.lblTotalVentas.Size = new System.Drawing.Size(350, 25);
+            this.lblTotalVentas.TabIndex = 0;
+            this.lblTotalVentas.Text = "Total Ventas: 0 | Monto Ventas: $0.00";
+            this.lblTotalVentas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // 
+            // lblMontoTotal
+            // 
+            this.lblMontoTotal.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblMontoTotal.Location = new System.Drawing.Point(10, 40);
+            this.lblMontoTotal.Name = "lblMontoTotal";
+            this.lblMontoTotal.Size = new System.Drawing.Size(350, 25);
+            this.lblMontoTotal.TabIndex = 1;
+            this.lblMontoTotal.Text = "Monto Compras: $0.00";
+            this.lblMontoTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // 
+            // lblGananciaTotal
+            // 
+            this.lblGananciaTotal.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.lblGananciaTotal.ForeColor = System.Drawing.Color.Green;
+            this.lblGananciaTotal.Location = new System.Drawing.Point(400, 10);
+            this.lblGananciaTotal.Name = "lblGananciaTotal";
+            this.lblGananciaTotal.Size = new System.Drawing.Size(280, 30);
+            this.lblGananciaTotal.TabIndex = 2;
+            this.lblGananciaTotal.Text = "💰 Ganancia Total: $0.00";
+            this.lblGananciaTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // 
+            // lblPorcentajeGanancia
+            // 
+            this.lblPorcentajeGanancia.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblPorcentajeGanancia.ForeColor = System.Drawing.Color.DarkGreen;
+            this.lblPorcentajeGanancia.Location = new System.Drawing.Point(400, 45);
+            this.lblPorcentajeGanancia.Name = "lblPorcentajeGanancia";
+            this.lblPorcentajeGanancia.Size = new System.Drawing.Size(280, 20);
+            this.lblPorcentajeGanancia.TabIndex = 3;
+            this.lblPorcentajeGanancia.Text = "📊 Margen: 0.0%";
+            this.lblPorcentajeGanancia.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // 
+            // btnActualizar
+            // 
+            this.btnActualizar.BackColor = System.Drawing.Color.LightBlue;
+            this.btnActualizar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnActualizar.Location = new System.Drawing.Point(12, 580);
+            this.btnActualizar.Name = "btnActualizar";
+            this.btnActualizar.Size = new System.Drawing.Size(120, 35);
+            this.btnActualizar.TabIndex = 4;
+            this.btnActualizar.Text = "🔄 Actualizar";
+            this.btnActualizar.UseVisualStyleBackColor = false;
+            this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
+            
+            // 
+            // btnCerrar
+            // 
+            this.btnCerrar.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnCerrar.Location = new System.Drawing.Point(868, 580);
+            this.btnCerrar.Name = "btnCerrar";
+            this.btnCerrar.Size = new System.Drawing.Size(120, 35);
+            this.btnCerrar.TabIndex = 5;
+            this.btnCerrar.Text = "Cerrar";
+            this.btnCerrar.UseVisualStyleBackColor = true;
+            this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
+            
+            // 
+            // FormTodasVentas
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1000, 627);
+            this.Controls.Add(this.btnCerrar);
+            this.Controls.Add(this.btnActualizar);
+            this.Controls.Add(this.pnlResumen);
+            this.Controls.Add(this.dgvVentas);
+            this.Controls.Add(this.gbFiltros);
+            this.Controls.Add(this.lblTitulo);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = true;
+            this.MinimizeBox = true;
+            this.Name = "FormTodasVentas";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Todas las Ventas";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVentas)).EndInit();
+            this.gbFiltros.ResumeLayout(false);
+            this.pnlResumen.ResumeLayout(false);
+            this.ResumeLayout(false);
+        }
+
+        #endregion
+    }
+}

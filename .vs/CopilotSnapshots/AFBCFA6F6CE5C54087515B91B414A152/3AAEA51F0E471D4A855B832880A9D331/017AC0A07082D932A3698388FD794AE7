@@ -1,0 +1,161 @@
+﻿using Microsoft.EntityFrameworkCore;
+using RegistroVentasAutos.Data;
+using RegistroVentasAutos.Models;
+
+namespace RegistroVentasAutos
+{
+    public partial class FormTodasVentas : Form
+    {
+        private AppDbContext _context;
+        private List<Venta> _ventas;
+
+        public FormTodasVentas()
+        {
+            InitializeComponent();
+            _context = new AppDbContext();
+            
+            InitializeForm();
+            LoadVentas();
+        }
+
+        private void InitializeForm()
+        {
+            // Configurar fechas predeterminadas (último mes)
+            dtpDesde.Value = DateTime.Now.AddMonths(-1);
+            dtpHasta.Value = DateTime.Now;
+        }
+
+        private async void LoadVentas(DateTime? fechaDesde = null, DateTime? fechaHasta = null)
+        {
+            try
+            {
+                var query = _context.Ventas
+                    .Include(v => v.Vehiculo)
+                        .ThenInclude(vh => vh.Marca)
+                    .AsQueryable();
+
+                // Aplicar filtros de fecha si se especifican
+                if (fechaDesde.HasValue)
+                {
+                    query = query.Where(v => v.FechaVenta.Date >= fechaDesde.Value.Date);
+                }
+
+                if (fechaHasta.HasValue)
+                {
+                    query = query.Where(v => v.FechaVenta.Date <= fechaHasta.Value.Date);
+                }
+
+                _ventas = await query.OrderByDescending(v => v.FechaVenta).ToListAsync();
+
+                // Configurar el DataGridView
+                dgvVentas.DataSource = _ventas.Select(v => new
+                {
+                    Id = v.Id,
+                    Fecha = v.FechaVenta.ToString("dd/MM/yyyy"),
+                    Cliente = v.NombreCliente,
+                    Telefono = v.TelefonoCliente ?? "N/A",
+                    Email = v.EmailCliente ?? "N/A",
+                    Marca = v.Vehiculo.Marca.Nombre,
+                    Modelo = v.Vehiculo.Modelo,
+                    Año = v.Vehiculo.Año,
+                    Color = v.Vehiculo.Color,
+                    PrecioVenta = v.PrecioVenta.ToString("C"),
+                    FormaPago = v.FormaPago,
+                    Notas = v.Notas ?? "Sin notas"
+                }).ToList();
+
+                // Configurar columnas
+                ConfigurarColumnas();
+
+                // Actualizar totales
+                ActualizarTotales();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar las ventas: {ex.Message}", 
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ConfigurarColumnas()
+        {
+            if (dgvVentas.Columns.Count == 0) return;
+
+            dgvVentas.Columns["Id"].Visible = false;
+            dgvVentas.Columns["Fecha"].HeaderText = "Fecha";
+            dgvVentas.Columns["Cliente"].HeaderText = "Cliente";
+            dgvVentas.Columns["Telefono"].HeaderText = "Teléfono";
+            dgvVentas.Columns["Email"].HeaderText = "Email";
+            dgvVentas.Columns["Marca"].HeaderText = "Marca";
+            dgvVentas.Columns["Modelo"].HeaderText = "Modelo";
+            dgvVentas.Columns["Año"].HeaderText = "Año";
+            dgvVentas.Columns["Color"].HeaderText = "Color";
+            dgvVentas.Columns["PrecioVenta"].HeaderText = "Precio Venta";
+            dgvVentas.Columns["FormaPago"].HeaderText = "Forma de Pago";
+            dgvVentas.Columns["Notas"].HeaderText = "Notas";
+
+            // Ajustar anchos de columnas
+            dgvVentas.Columns["Fecha"].FillWeight = 80;
+            dgvVentas.Columns["Cliente"].FillWeight = 120;
+            dgvVentas.Columns["Telefono"].FillWeight = 100;
+            dgvVentas.Columns["Email"].FillWeight = 120;
+            dgvVentas.Columns["Marca"].FillWeight = 80;
+            dgvVentas.Columns["Modelo"].FillWeight = 100;
+            dgvVentas.Columns["Año"].FillWeight = 60;
+            dgvVentas.Columns["Color"].FillWeight = 80;
+            dgvVentas.Columns["PrecioVenta"].FillWeight = 90;
+            dgvVentas.Columns["FormaPago"].FillWeight = 90;
+            dgvVentas.Columns["Notas"].FillWeight = 120;
+        }
+
+        private void ActualizarTotales()
+        {
+            if (_ventas == null) return;
+
+            int totalVentas = _ventas.Count;
+            decimal montoTotal = _ventas.Sum(v => v.PrecioVenta);
+
+            lblTotalVentas.Text = $"Total de Ventas: {totalVentas}";
+            lblMontoTotal.Text = $"Monto Total: {montoTotal:C}";
+        }
+
+        private void btnFiltrar_Click(object sender, EventArgs e)
+        {
+            if (dtpDesde.Value.Date > dtpHasta.Value.Date)
+            {
+                MessageBox.Show("La fecha 'Desde' no puede ser mayor a la fecha 'Hasta'.", 
+                    "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            LoadVentas(dtpDesde.Value.Date, dtpHasta.Value.Date);
+        }
+
+        private void btnLimpiarFiltros_Click(object sender, EventArgs e)
+        {
+            dtpDesde.Value = DateTime.Now.AddMonths(-1);
+            dtpHasta.Value = DateTime.Now;
+            LoadVentas();
+        }
+
+        private void btnActualizar_Click(object sender, EventArgs e)
+        {
+            LoadVentas(dtpDesde.Value.Date, dtpHasta.Value.Date);
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _context?.Dispose();
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+    }
+}

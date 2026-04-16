@@ -1,0 +1,33 @@
+﻿@echo off
+echo ===========================================
+echo    COMPILANDO APLICACION DE VENTAS AUTO
+echo ===========================================
+echo.
+
+echo 1. Limpiando proyecto...
+dotnet clean --configuration Release
+
+echo.
+echo 2. Restaurando dependencias...
+dotnet restore
+
+echo.
+echo 3. Compilando aplicacion...
+dotnet publish --configuration Release --runtime win-x64 --self-contained true --output ".\Release\RegistroVentasAutos" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+
+echo.
+echo 4. Copiando recursos adicionales...
+xcopy "Resources\*.png" "Release\RegistroVentasAutos\Resources\" /E /I /Y /Q 2>nul
+
+echo.
+echo ===========================================
+echo    COMPILACION COMPLETADA!
+echo ===========================================
+echo.
+echo Tu aplicacion esta lista en:
+echo Release\RegistroVentasAutos\RegistroVentasAutos.exe
+echo.
+echo La base de datos se creara automaticamente
+echo en la misma carpeta del ejecutable.
+echo.
+pause

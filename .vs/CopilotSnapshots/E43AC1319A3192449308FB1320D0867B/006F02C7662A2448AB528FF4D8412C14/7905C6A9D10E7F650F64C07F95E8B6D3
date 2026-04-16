@@ -1,0 +1,155 @@
+﻿namespace RegistroVentasAutos
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1 = null!;
+        private System.Windows.Forms.Button[] btnMarcas = null!;
+        private System.Windows.Forms.Button btnRuat = null!;
+        private System.Windows.Forms.MenuStrip menuStrip1 = null!;
+        private System.Windows.Forms.ToolStripMenuItem ventasToolStripMenuItem = null!;
+        private System.Windows.Forms.ToolStripMenuItem verTodasLasVentasToolStripMenuItem = null!;
+        private System.Windows.Forms.ToolStripMenuItem gestionToolStripMenuItem = null!;
+        private System.Windows.Forms.ToolStripMenuItem gestionVehiculosToolStripMenuItem = null!;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _context?.Dispose();
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.ventasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.verTodasLasVentasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.gestionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.gestionVehiculosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnMarcas = new System.Windows.Forms.Button[8];
+            this.btnRuat = new System.Windows.Forms.Button();
+            this.menuStrip1.SuspendLayout();
+            this.SuspendLayout();
+            
+            // 
+            // menuStrip1
+            // 
+            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.ventasToolStripMenuItem,
+            this.gestionToolStripMenuItem});
+            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.Size = new System.Drawing.Size(1200, 24);
+            this.menuStrip1.TabIndex = 0;
+            this.menuStrip1.Text = "menuStrip1";
+            
+            // 
+            // ventasToolStripMenuItem
+            // 
+            this.ventasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.verTodasLasVentasToolStripMenuItem});
+            this.ventasToolStripMenuItem.Name = "ventasToolStripMenuItem";
+            this.ventasToolStripMenuItem.Size = new System.Drawing.Size(53, 20);
+            this.ventasToolStripMenuItem.Text = "Ventas";
+            
+            // 
+            // verTodasLasVentasToolStripMenuItem
+            // 
+            this.verTodasLasVentasToolStripMenuItem.Name = "verTodasLasVentasToolStripMenuItem";
+            this.verTodasLasVentasToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.verTodasLasVentasToolStripMenuItem.Text = "Ver todas las ventas";
+            this.verTodasLasVentasToolStripMenuItem.Click += new System.EventHandler(this.verTodasLasVentasToolStripMenuItem_Click);
+            
+            // 
+            // gestionToolStripMenuItem
+            // 
+            this.gestionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.gestionVehiculosToolStripMenuItem});
+            this.gestionToolStripMenuItem.Name = "gestionToolStripMenuItem";
+            this.gestionToolStripMenuItem.Size = new System.Drawing.Size(59, 20);
+            this.gestionToolStripMenuItem.Text = "Gestión";
+            
+            // 
+            // gestionVehiculosToolStripMenuItem
+            // 
+            this.gestionVehiculosToolStripMenuItem.Name = "gestionVehiculosToolStripMenuItem";
+            this.gestionVehiculosToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.gestionVehiculosToolStripMenuItem.Text = "Gestión de Vehículos";
+            this.gestionVehiculosToolStripMenuItem.Click += new System.EventHandler(this.gestionVehiculosToolStripMenuItem_Click);
+            
+            // 
+            // btnRuat
+            // 
+            this.btnRuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnRuat.BackColor = System.Drawing.Color.White;
+            this.btnRuat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRuat.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(123)))), ((int)(((byte)(191)))));
+            this.btnRuat.FlatAppearance.BorderSize = 2;
+            this.btnRuat.Location = new System.Drawing.Point(1040, 27);
+            this.btnRuat.Name = "btnRuat";
+            this.btnRuat.Size = new System.Drawing.Size(150, 60);
+            this.btnRuat.TabIndex = 2;
+            this.btnRuat.UseVisualStyleBackColor = false;
+            this.btnRuat.Click += new System.EventHandler(this.btnRuat_Click);
+            
+            // 
+            // tableLayoutPanel1
+            // 
+            this.tableLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.tableLayoutPanel1.ColumnCount = 4;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 24);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.Padding = new System.Windows.Forms.Padding(30);
+            this.tableLayoutPanel1.RowCount = 2;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1200, 676);
+            this.tableLayoutPanel1.TabIndex = 1;
+            
+            // 
+            // Form1
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(1200, 700);
+            this.Controls.Add(this.btnRuat);
+            this.Controls.Add(this.tableLayoutPanel1);
+            this.Controls.Add(this.menuStrip1);
+            this.MainMenuStrip = this.menuStrip1;
+            this.Name = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "?? AUTO VENTA GABRIEL - Registro de Ventas de Automóviles";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.menuStrip1.ResumeLayout(false);
+            this.menuStrip1.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,9 @@
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\VentasAutomoviles.pdb
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\bmw.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\ford.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\honda.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\mercedes.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\ruat.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\toyota.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\Resources\volkswagen.png
+C:\Users\rober\source\repos\RegistroVentasAutos\Release\VentasAutomoviles\VentasAutomoviles.exe

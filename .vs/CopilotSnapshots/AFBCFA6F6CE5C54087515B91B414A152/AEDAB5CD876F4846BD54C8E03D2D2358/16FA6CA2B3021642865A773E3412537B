@@ -1,0 +1,40 @@
+﻿using RegistroVentasAutos.Data;
+
+namespace RegistroVentasAutos
+{
+    internal static class Program
+    {
+        /// <summary>
+        ///  The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            // To customize application configuration such as set high DPI settings or default font,
+            // see https://aka.ms/applicationconfiguration.
+            ApplicationConfiguration.Initialize();
+
+            // Inicializar la base de datos al inicio de la aplicación
+            InitializeDatabase();
+
+            Application.Run(new Form1());
+        }
+
+        private static void InitializeDatabase()
+        {
+            try
+            {
+                using (var context = new AppDbContext())
+                {
+                    // Solo crear la base de datos si no existe (no eliminar datos existentes)
+                    context.Database.EnsureCreated();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al inicializar la base de datos: {ex.Message}",
+                    "Error de Inicialización", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

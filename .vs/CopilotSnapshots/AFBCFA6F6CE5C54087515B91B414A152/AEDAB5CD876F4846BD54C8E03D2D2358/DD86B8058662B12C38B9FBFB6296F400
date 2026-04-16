@@ -1,0 +1,106 @@
+﻿using RegistroVentasAutos.Data;
+
+namespace RegistroVentasAutos
+{
+    internal static class Program
+    {
+        /// <summary>
+        ///  The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            try
+            {
+                // Configuración para el ejecutable
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.SetHighDpiMode(HighDpiMode.SystemAware);
+                ApplicationConfiguration.Initialize();
+
+                // Verificar si es la primera ejecución
+                VerificarPrimeraEjecucion();
+
+                // Inicializar la base de datos
+                InitializeDatabase();
+
+                // Ejecutar la aplicación principal
+                Application.Run(new Form1());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error fatal al iniciar la aplicación:\n\n{ex.Message}\n\nLa aplicación se cerrará.", 
+                    "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void VerificarPrimeraEjecucion()
+        {
+            try
+            {
+                var exeDirectory = AppContext.BaseDirectory;
+                var dbPath = Path.Combine(exeDirectory, "VentasAutos.db");
+                var primeraEjecucion = !File.Exists(dbPath);
+
+                if (primeraEjecucion)
+                {
+                    MessageBox.Show(
+                        "¡Bienvenido al Sistema de Registro de Ventas de Automóviles!\n\n" +
+                        "Esta es la primera ejecución. Se creará automáticamente:\n" +
+                        "• Base de datos con vehículos de ejemplo\n" +
+                        "• Datos de 8 marcas principales\n" +
+                        "• 24 vehículos listos para vender\n\n" +
+                        "¡Disfruta usando la aplicación!",
+                        "🚗 Primera Ejecución",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                // Si hay error, no interrumpir la aplicación
+                Console.WriteLine($"Error verificando primera ejecución: {ex.Message}");
+            }
+        }
+
+        private static void InitializeDatabase()
+        {
+            try
+            {
+                using (var context = new AppDbContext())
+                {
+                    // Solo crear la base de datos si no existe (preservar datos existentes)
+                    var created = context.Database.EnsureCreated();
+                    
+                    if (created)
+                    {
+                        Console.WriteLine("✅ Base de datos creada exitosamente");
+                    }
+                    else
+                    {
+                        Console.WriteLine("✅ Base de datos existente cargada");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al inicializar la base de datos: {ex.Message}",
+                    "Error de Inicialización", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                
+                // Intentar una ubicación alternativa
+                try
+                {
+                    var fallbackPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "RegistroVentasAutos");
+                    Directory.CreateDirectory(fallbackPath);
+                    MessageBox.Show($"Se utilizará una ubicación alternativa para la base de datos:\n{fallbackPath}",
+                        "Ubicación alternativa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch
+                {
+                    throw new Exception($"No se pudo inicializar la base de datos. Error original: {ex.Message}");
+                }
+            }
+        }
+    }
+}

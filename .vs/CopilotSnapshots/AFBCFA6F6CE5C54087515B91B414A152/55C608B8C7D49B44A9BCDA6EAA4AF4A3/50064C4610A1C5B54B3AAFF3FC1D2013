@@ -1,0 +1,435 @@
+﻿namespace RegistroVentasAutos
+{
+    partial class FormGestionVehiculos
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.DataGridView dgvVehiculos;
+        private System.Windows.Forms.GroupBox gbDetalles;
+        private System.Windows.Forms.GroupBox gbBotones;
+        private System.Windows.Forms.Label lblTitulo;
+        
+        // Controles del formulario
+        private System.Windows.Forms.ComboBox cmbMarca;
+        private System.Windows.Forms.TextBox txtModelo;
+        private System.Windows.Forms.NumericUpDown nudAno;
+        private System.Windows.Forms.ComboBox cmbColor;
+        private System.Windows.Forms.NumericUpDown nudPrecioCompra;
+        private System.Windows.Forms.NumericUpDown nudPrecioVenta;
+        private System.Windows.Forms.TextBox txtNumeroSerie;
+        private System.Windows.Forms.TextBox txtDescripcion;
+        private System.Windows.Forms.CheckBox chkDisponible;
+        
+        // Labels
+        private System.Windows.Forms.Label lblMarca;
+        private System.Windows.Forms.Label lblModelo;
+        private System.Windows.Forms.Label lblAno;
+        private System.Windows.Forms.Label lblColor;
+        private System.Windows.Forms.Label lblPrecioCompra;
+        private System.Windows.Forms.Label lblPrecioVenta;
+        private System.Windows.Forms.Label lblNumeroSerie;
+        private System.Windows.Forms.Label lblDescripcion;
+        private System.Windows.Forms.Label lblGanancia;
+        
+        // Botones
+        private System.Windows.Forms.Button btnNuevo;
+        private System.Windows.Forms.Button btnGuardar;
+        private System.Windows.Forms.Button btnActualizar;
+        private System.Windows.Forms.Button btnEliminar;
+        private System.Windows.Forms.Button btnCancelar;
+        private System.Windows.Forms.Button btnCerrar;
+        private System.Windows.Forms.Button btnActualizarLista;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _context?.Dispose();
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.lblTitulo = new System.Windows.Forms.Label();
+            this.dgvVehiculos = new System.Windows.Forms.DataGridView();
+            this.gbDetalles = new System.Windows.Forms.GroupBox();
+            this.chkDisponible = new System.Windows.Forms.CheckBox();
+            this.lblGanancia = new System.Windows.Forms.Label();
+            this.txtDescripcion = new System.Windows.Forms.TextBox();
+            this.lblDescripcion = new System.Windows.Forms.Label();
+            this.txtNumeroSerie = new System.Windows.Forms.TextBox();
+            this.lblNumeroSerie = new System.Windows.Forms.Label();
+            this.nudPrecioVenta = new System.Windows.Forms.NumericUpDown();
+            this.lblPrecioVenta = new System.Windows.Forms.Label();
+            this.nudPrecioCompra = new System.Windows.Forms.NumericUpDown();
+            this.lblPrecioCompra = new System.Windows.Forms.Label();
+            this.cmbColor = new System.Windows.Forms.ComboBox();
+            this.lblColor = new System.Windows.Forms.Label();
+            this.nudAno = new System.Windows.Forms.NumericUpDown();
+            this.lblAno = new System.Windows.Forms.Label();
+            this.txtModelo = new System.Windows.Forms.TextBox();
+            this.lblModelo = new System.Windows.Forms.Label();
+            this.cmbMarca = new System.Windows.Forms.ComboBox();
+            this.lblMarca = new System.Windows.Forms.Label();
+            this.gbBotones = new System.Windows.Forms.GroupBox();
+            this.btnActualizarLista = new System.Windows.Forms.Button();
+            this.btnCerrar = new System.Windows.Forms.Button();
+            this.btnCancelar = new System.Windows.Forms.Button();
+            this.btnEliminar = new System.Windows.Forms.Button();
+            this.btnActualizar = new System.Windows.Forms.Button();
+            this.btnGuardar = new System.Windows.Forms.Button();
+            this.btnNuevo = new System.Windows.Forms.Button();
+            
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVehiculos)).BeginInit();
+            this.gbDetalles.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPrecioVenta)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPrecioCompra)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudAno)).BeginInit();
+            this.gbBotones.SuspendLayout();
+            this.SuspendLayout();
+            
+            // 
+            // lblTitulo
+            // 
+            this.lblTitulo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTitulo.Location = new System.Drawing.Point(0, 0);
+            this.lblTitulo.Name = "lblTitulo";
+            this.lblTitulo.Size = new System.Drawing.Size(1200, 40);
+            this.lblTitulo.TabIndex = 0;
+            this.lblTitulo.Text = "?? Gestión de Vehículos";
+            this.lblTitulo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            
+            // 
+            // dgvVehiculos
+            // 
+            this.dgvVehiculos.AllowUserToAddRows = false;
+            this.dgvVehiculos.AllowUserToDeleteRows = false;
+            this.dgvVehiculos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvVehiculos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvVehiculos.Location = new System.Drawing.Point(12, 50);
+            this.dgvVehiculos.MultiSelect = false;
+            this.dgvVehiculos.Name = "dgvVehiculos";
+            this.dgvVehiculos.ReadOnly = true;
+            this.dgvVehiculos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvVehiculos.Size = new System.Drawing.Size(800, 500);
+            this.dgvVehiculos.TabIndex = 1;
+            this.dgvVehiculos.SelectionChanged += new System.EventHandler(this.dgvVehiculos_SelectionChanged);
+            
+            // 
+            // gbDetalles
+            // 
+            this.gbDetalles.Controls.Add(this.chkDisponible);
+            this.gbDetalles.Controls.Add(this.lblGanancia);
+            this.gbDetalles.Controls.Add(this.txtDescripcion);
+            this.gbDetalles.Controls.Add(this.lblDescripcion);
+            this.gbDetalles.Controls.Add(this.txtNumeroSerie);
+            this.gbDetalles.Controls.Add(this.lblNumeroSerie);
+            this.gbDetalles.Controls.Add(this.nudPrecioVenta);
+            this.gbDetalles.Controls.Add(this.lblPrecioVenta);
+            this.gbDetalles.Controls.Add(this.nudPrecioCompra);
+            this.gbDetalles.Controls.Add(this.lblPrecioCompra);
+            this.gbDetalles.Controls.Add(this.cmbColor);
+            this.gbDetalles.Controls.Add(this.lblColor);
+            this.gbDetalles.Controls.Add(this.nudAno);
+            this.gbDetalles.Controls.Add(this.lblAno);
+            this.gbDetalles.Controls.Add(this.txtModelo);
+            this.gbDetalles.Controls.Add(this.lblModelo);
+            this.gbDetalles.Controls.Add(this.cmbMarca);
+            this.gbDetalles.Controls.Add(this.lblMarca);
+            this.gbDetalles.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.gbDetalles.Location = new System.Drawing.Point(830, 50);
+            this.gbDetalles.Name = "gbDetalles";
+            this.gbDetalles.Size = new System.Drawing.Size(350, 400);
+            this.gbDetalles.TabIndex = 2;
+            this.gbDetalles.TabStop = false;
+            this.gbDetalles.Text = "Detalles del Vehículo";
+            
+            // Configurar controles del formulario
+            this.SetupFormControls();
+            
+            // 
+            // gbBotones
+            // 
+            this.gbBotones.Controls.Add(this.btnActualizarLista);
+            this.gbBotones.Controls.Add(this.btnCerrar);
+            this.gbBotones.Controls.Add(this.btnCancelar);
+            this.gbBotones.Controls.Add(this.btnEliminar);
+            this.gbBotones.Controls.Add(this.btnActualizar);
+            this.gbBotones.Controls.Add(this.btnGuardar);
+            this.gbBotones.Controls.Add(this.btnNuevo);
+            this.gbBotones.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.gbBotones.Location = new System.Drawing.Point(830, 460);
+            this.gbBotones.Name = "gbBotones";
+            this.gbBotones.Size = new System.Drawing.Size(350, 90);
+            this.gbBotones.TabIndex = 3;
+            this.gbBotones.TabStop = false;
+            this.gbBotones.Text = "Acciones";
+            
+            this.SetupButtons();
+            
+            // 
+            // FormGestionVehiculos
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1200, 570);
+            this.Controls.Add(this.gbBotones);
+            this.Controls.Add(this.gbDetalles);
+            this.Controls.Add(this.dgvVehiculos);
+            this.Controls.Add(this.lblTitulo);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "FormGestionVehiculos";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Gestión de Vehículos";
+            
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVehiculos)).EndInit();
+            this.gbDetalles.ResumeLayout(false);
+            this.gbDetalles.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPrecioVenta)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPrecioCompra)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudAno)).EndInit();
+            this.gbBotones.ResumeLayout(false);
+            this.ResumeLayout(false);
+        }
+        
+        private void SetupFormControls()
+        {
+            // lblMarca
+            this.lblMarca.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMarca.Location = new System.Drawing.Point(20, 30);
+            this.lblMarca.Name = "lblMarca";
+            this.lblMarca.Size = new System.Drawing.Size(100, 20);
+            this.lblMarca.Text = "Marca:";
+            this.lblMarca.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // cmbMarca
+            this.cmbMarca.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMarca.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbMarca.Location = new System.Drawing.Point(130, 30);
+            this.cmbMarca.Name = "cmbMarca";
+            this.cmbMarca.Size = new System.Drawing.Size(200, 23);
+            
+            // lblModelo
+            this.lblModelo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblModelo.Location = new System.Drawing.Point(20, 60);
+            this.lblModelo.Name = "lblModelo";
+            this.lblModelo.Size = new System.Drawing.Size(100, 20);
+            this.lblModelo.Text = "Modelo:";
+            this.lblModelo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // txtModelo
+            this.txtModelo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtModelo.Location = new System.Drawing.Point(130, 60);
+            this.txtModelo.Name = "txtModelo";
+            this.txtModelo.Size = new System.Drawing.Size(200, 23);
+            
+            // lblAno
+            this.lblAno.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblAno.Location = new System.Drawing.Point(20, 90);
+            this.lblAno.Name = "lblAno";
+            this.lblAno.Size = new System.Drawing.Size(100, 20);
+            this.lblAno.Text = "Año:";
+            this.lblAno.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // nudAno
+            this.nudAno.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.nudAno.Location = new System.Drawing.Point(130, 90);
+            this.nudAno.Maximum = new decimal(new int[] { 2030, 0, 0, 0 });
+            this.nudAno.Minimum = new decimal(new int[] { 1990, 0, 0, 0 });
+            this.nudAno.Name = "nudAno";
+            this.nudAno.Size = new System.Drawing.Size(100, 23);
+            this.nudAno.Value = new decimal(new int[] { 2023, 0, 0, 0 });
+            
+            // lblColor
+            this.lblColor.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblColor.Location = new System.Drawing.Point(20, 120);
+            this.lblColor.Name = "lblColor";
+            this.lblColor.Size = new System.Drawing.Size(100, 20);
+            this.lblColor.Text = "Color:";
+            this.lblColor.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // cmbColor
+            this.cmbColor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbColor.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbColor.Items.AddRange(new object[] {
+                "Blanco", "Negro", "Gris", "Rojo", "Azul", "Verde", "Amarillo", "Naranja", "Morado", "Rosa"});
+            this.cmbColor.Location = new System.Drawing.Point(130, 120);
+            this.cmbColor.Name = "cmbColor";
+            this.cmbColor.Size = new System.Drawing.Size(150, 23);
+            
+            // lblPrecioCompra
+            this.lblPrecioCompra.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPrecioCompra.Location = new System.Drawing.Point(20, 150);
+            this.lblPrecioCompra.Name = "lblPrecioCompra";
+            this.lblPrecioCompra.Size = new System.Drawing.Size(100, 20);
+            this.lblPrecioCompra.Text = "PrecioCompra:";
+            this.lblPrecioCompra.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // nudPrecioCompra
+            this.nudPrecioCompra.DecimalPlaces = 2;
+            this.nudPrecioCompra.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.nudPrecioCompra.Location = new System.Drawing.Point(130, 150);
+            this.nudPrecioCompra.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudPrecioCompra.Name = "nudPrecioCompra";
+            this.nudPrecioCompra.Size = new System.Drawing.Size(120, 23);
+            this.nudPrecioCompra.ThousandsSeparator = true;
+            this.nudPrecioCompra.ValueChanged += new System.EventHandler(this.CalcularGanancia);
+            
+            // lblPrecioVenta
+            this.lblPrecioVenta.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPrecioVenta.Location = new System.Drawing.Point(20, 180);
+            this.lblPrecioVenta.Name = "lblPrecioVenta";
+            this.lblPrecioVenta.Size = new System.Drawing.Size(100, 20);
+            this.lblPrecioVenta.Text = "Precio Venta:";
+            this.lblPrecioVenta.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // nudPrecioVenta
+            this.nudPrecioVenta.DecimalPlaces = 2;
+            this.nudPrecioVenta.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.nudPrecioVenta.Location = new System.Drawing.Point(130, 180);
+            this.nudPrecioVenta.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudPrecioVenta.Name = "nudPrecioVenta";
+            this.nudPrecioVenta.Size = new System.Drawing.Size(120, 23);
+            this.nudPrecioVenta.ThousandsSeparator = true;
+            this.nudPrecioVenta.ValueChanged += new System.EventHandler(this.CalcularGanancia);
+            
+            // lblGanancia
+            this.lblGanancia.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblGanancia.Location = new System.Drawing.Point(20, 210);
+            this.lblGanancia.Name = "lblGanancia";
+            this.lblGanancia.Size = new System.Drawing.Size(310, 20);
+            this.lblGanancia.Text = "Ganancia: $0.00 (0.0%)";
+            this.lblGanancia.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblGanancia.ForeColor = System.Drawing.Color.Green;
+            
+            // lblNumeroSerie
+            this.lblNumeroSerie.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNumeroSerie.Location = new System.Drawing.Point(20, 240);
+            this.lblNumeroSerie.Name = "lblNumeroSerie";
+            this.lblNumeroSerie.Size = new System.Drawing.Size(100, 20);
+            this.lblNumeroSerie.Text = "Número Serie:";
+            this.lblNumeroSerie.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            
+            // txtNumeroSerie
+            this.txtNumeroSerie.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtNumeroSerie.Location = new System.Drawing.Point(130, 240);
+            this.txtNumeroSerie.Name = "txtNumeroSerie";
+            this.txtNumeroSerie.Size = new System.Drawing.Size(200, 23);
+            
+            // chkDisponible
+            this.chkDisponible.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkDisponible.Location = new System.Drawing.Point(130, 270);
+            this.chkDisponible.Name = "chkDisponible";
+            this.chkDisponible.Size = new System.Drawing.Size(100, 24);
+            this.chkDisponible.Text = "Disponible";
+            this.chkDisponible.UseVisualStyleBackColor = true;
+            this.chkDisponible.Checked = true;
+            
+            // lblDescripcion
+            this.lblDescripcion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblDescripcion.Location = new System.Drawing.Point(20, 300);
+            this.lblDescripcion.Name = "lblDescripcion";
+            this.lblDescripcion.Size = new System.Drawing.Size(100, 20);
+            this.lblDescripcion.Text = "Descripción:";
+            this.lblDescripcion.TextAlign = System.Drawing.ContentAlignment.TopLeft;
+            
+            // txtDescripcion
+            this.txtDescripcion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtDescripcion.Location = new System.Drawing.Point(130, 300);
+            this.txtDescripcion.Multiline = true;
+            this.txtDescripcion.Name = "txtDescripcion";
+            this.txtDescripcion.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtDescripcion.Size = new System.Drawing.Size(200, 80);
+        }
+        
+        private void SetupButtons()
+        {
+            // btnNuevo
+            this.btnNuevo.BackColor = System.Drawing.Color.LightGreen;
+            this.btnNuevo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnNuevo.Location = new System.Drawing.Point(20, 25);
+            this.btnNuevo.Name = "btnNuevo";
+            this.btnNuevo.Size = new System.Drawing.Size(80, 30);
+            this.btnNuevo.Text = "Nuevo";
+            this.btnNuevo.UseVisualStyleBackColor = false;
+            this.btnNuevo.Click += new System.EventHandler(this.btnNuevo_Click);
+            
+            // btnGuardar
+            this.btnGuardar.BackColor = System.Drawing.Color.LightBlue;
+            this.btnGuardar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnGuardar.Location = new System.Drawing.Point(110, 25);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(80, 30);
+            this.btnGuardar.Text = "Guardar";
+            this.btnGuardar.UseVisualStyleBackColor = false;
+            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
+            
+            // btnActualizar - RENOMBRADO para mayor claridad
+            this.btnActualizar.BackColor = System.Drawing.Color.LightYellow;
+            this.btnActualizar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnActualizar.Location = new System.Drawing.Point(200, 25);
+            this.btnActualizar.Name = "btnActualizar";
+            this.btnActualizar.Size = new System.Drawing.Size(80, 30);
+            this.btnActualizar.Text = "Editar"; // ← CAMBIO: Más claro que "Actualizar"
+            this.btnActualizar.UseVisualStyleBackColor = false;
+            this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
+            
+            // btnEliminar
+            this.btnEliminar.BackColor = System.Drawing.Color.LightCoral;
+            this.btnEliminar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnEliminar.Location = new System.Drawing.Point(20, 60);
+            this.btnEliminar.Name = "btnEliminar";
+            this.btnEliminar.Size = new System.Drawing.Size(80, 25);
+            this.btnEliminar.Text = "Eliminar";
+            this.btnEliminar.UseVisualStyleBackColor = false;
+            this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
+            
+            // btnCancelar
+            this.btnCancelar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCancelar.Location = new System.Drawing.Point(110, 60);
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.Size = new System.Drawing.Size(80, 25);
+            this.btnCancelar.Text = "Cancelar";
+            this.btnCancelar.UseVisualStyleBackColor = true;
+            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
+            
+            // btnActualizarLista - RENOMBRADO para mayor claridad
+            this.btnActualizarLista.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.btnActualizarLista.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.btnActualizarLista.Location = new System.Drawing.Point(200, 60);
+            this.btnActualizarLista.Name = "btnActualizarLista";
+            this.btnActualizarLista.Size = new System.Drawing.Size(80, 25);
+            this.btnActualizarLista.Text = "🔄 Refrescar"; // ← CAMBIO: Más específico
+            this.btnActualizarLista.UseVisualStyleBackColor = false;
+            this.btnActualizarLista.Click += new System.EventHandler(this.btnActualizarLista_Click);
+            
+            // btnCerrar
+            this.btnCerrar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCerrar.Location = new System.Drawing.Point(290, 25);
+            this.btnCerrar.Name = "btnCerrar";
+            this.btnCerrar.Size = new System.Drawing.Size(50, 60);
+            this.btnCerrar.Text = "Cerrar";
+            this.btnCerrar.UseVisualStyleBackColor = true;
+            this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
+        }
+
+        #endregion
+    }
+}

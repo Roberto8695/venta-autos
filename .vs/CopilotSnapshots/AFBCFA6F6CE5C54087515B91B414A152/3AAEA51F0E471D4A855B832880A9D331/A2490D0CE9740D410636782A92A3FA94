@@ -1,0 +1,93 @@
+﻿using Microsoft.EntityFrameworkCore;
+using RegistroVentasAutos.Data;
+using RegistroVentasAutos.Models;
+
+namespace RegistroVentasAutos
+{
+    public partial class FormSeleccionVehiculos : Form
+    {
+        private readonly int _marcaId;
+        private readonly string _nombreMarca;
+        private AppDbContext _context;
+        private List<Vehiculo> _vehiculos;
+
+        public FormSeleccionVehiculos(int marcaId, string nombreMarca)
+        {
+            InitializeComponent();
+            _marcaId = marcaId;
+            _nombreMarca = nombreMarca;
+            _context = new AppDbContext();
+            
+            lblTitulo.Text = $"Vehículos de {_nombreMarca}";
+            LoadVehiculos();
+        }
+
+        private async void LoadVehiculos()
+        {
+            try
+            {
+                _vehiculos = await _context.Vehiculos
+                    .Where(v => v.MarcaId == _marcaId && v.Disponible)
+                    .OrderBy(v => v.Modelo)
+                    .ToListAsync();
+
+                // Configurar el DataGridView
+                dgvVehiculos.DataSource = _vehiculos.Select(v => new
+                {
+                    Id = v.Id,
+                    Modelo = v.Modelo,
+                    Año = v.Año,
+                    Color = v.Color,
+                    Precio = v.Precio.ToString("C"),
+                    NumeroSerie = v.NumeroSerie ?? "N/A",
+                    Descripcion = v.Descripcion ?? "Sin descripción"
+                }).ToList();
+
+                // Configurar columnas
+                dgvVehiculos.Columns["Id"].Visible = false;
+                dgvVehiculos.Columns["Modelo"].HeaderText = "Modelo";
+                dgvVehiculos.Columns["Año"].HeaderText = "Año";
+                dgvVehiculos.Columns["Color"].HeaderText = "Color";
+                dgvVehiculos.Columns["Precio"].HeaderText = "Precio";
+                dgvVehiculos.Columns["NumeroSerie"].HeaderText = "Número de Serie";
+                dgvVehiculos.Columns["Descripcion"].HeaderText = "Descripción";
+
+                btnVender.Enabled = _vehiculos.Any();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar los vehículos: {ex.Message}", 
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnVender_Click(object sender, EventArgs e)
+        {
+            if (dgvVehiculos.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Por favor, seleccione un vehículo para vender.", 
+                    "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var selectedRow = dgvVehiculos.SelectedRows[0];
+            int vehiculoId = (int)selectedRow.Cells["Id"].Value;
+            
+            var vehiculo = _vehiculos.FirstOrDefault(v => v.Id == vehiculoId);
+            if (vehiculo != null)
+            {
+                var formVenta = new FormRegistroVenta(vehiculo);
+                if (formVenta.ShowDialog() == DialogResult.OK)
+                {
+                    // Recargar la lista de vehículos después de una venta exitosa
+                    LoadVehiculos();
+                }
+            }
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}

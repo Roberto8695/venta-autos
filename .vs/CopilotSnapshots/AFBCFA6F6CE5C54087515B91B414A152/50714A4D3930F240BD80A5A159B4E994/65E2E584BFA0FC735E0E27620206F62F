@@ -1,0 +1,148 @@
+﻿namespace RegistroVentasAutos
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Button[] btnMarcas;
+        private System.Windows.Forms.MenuStrip menuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem ventasToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem verTodasLasVentasToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem gestionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem gestionVehiculosToolStripMenuItem;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _context?.Dispose();
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            tableLayoutPanel1 = new TableLayoutPanel();
+            menuStrip1 = new MenuStrip();
+            ventasToolStripMenuItem = new ToolStripMenuItem();
+            verTodasLasVentasToolStripMenuItem = new ToolStripMenuItem();
+            gestionToolStripMenuItem = new ToolStripMenuItem();
+            gestionVehiculosToolStripMenuItem = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
+            SuspendLayout();
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.BackColor = Color.FromArgb(240, 240, 240);
+            tableLayoutPanel1.ColumnCount = 4;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(0, 24);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.Padding = new Padding(30);
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.Size = new Size(1200, 676);
+            tableLayoutPanel1.TabIndex = 1;
+            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { ventasToolStripMenuItem, gestionToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1200, 24);
+            menuStrip1.TabIndex = 0;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // ventasToolStripMenuItem
+            // 
+            ventasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { verTodasLasVentasToolStripMenuItem });
+            ventasToolStripMenuItem.Name = "ventasToolStripMenuItem";
+            ventasToolStripMenuItem.Size = new Size(53, 20);
+            ventasToolStripMenuItem.Text = "Ventas";
+            // 
+            // verTodasLasVentasToolStripMenuItem
+            // 
+            verTodasLasVentasToolStripMenuItem.Name = "verTodasLasVentasToolStripMenuItem";
+            verTodasLasVentasToolStripMenuItem.Size = new Size(176, 22);
+            verTodasLasVentasToolStripMenuItem.Text = "Ver todas las ventas";
+            verTodasLasVentasToolStripMenuItem.Click += verTodasLasVentasToolStripMenuItem_Click;
+            // 
+            // gestionToolStripMenuItem
+            // 
+            gestionToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { gestionVehiculosToolStripMenuItem });
+            gestionToolStripMenuItem.Name = "gestionToolStripMenuItem";
+            gestionToolStripMenuItem.Size = new Size(59, 20);
+            gestionToolStripMenuItem.Text = "Gestión";
+            // 
+            // gestionVehiculosToolStripMenuItem
+            // 
+            gestionVehiculosToolStripMenuItem.Name = "gestionVehiculosToolStripMenuItem";
+            gestionVehiculosToolStripMenuItem.Size = new Size(183, 22);
+            gestionVehiculosToolStripMenuItem.Text = "Gestión de Vehículos";
+            gestionVehiculosToolStripMenuItem.Click += gestionVehiculosToolStripMenuItem_Click;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            ClientSize = new Size(1200, 700);
+            Controls.Add(tableLayoutPanel1);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
+            Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "🚗 Registro de Ventas de Automóviles - Selecciona una Marca";
+            WindowState = FormWindowState.Maximized;
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        private void InitializeButtons()
+        {
+            // Inicializar botones de marcas
+            for (int i = 0; i < 8; i++)
+            {
+                this.btnMarcas[i] = new System.Windows.Forms.Button();
+                this.btnMarcas[i].Dock = System.Windows.Forms.DockStyle.Fill;
+                this.btnMarcas[i].Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+                this.btnMarcas[i].Margin = new System.Windows.Forms.Padding(15);
+                this.btnMarcas[i].Name = $"btnMarca{i}";
+                this.btnMarcas[i].Size = new System.Drawing.Size(255, 298);
+                this.btnMarcas[i].UseVisualStyleBackColor = true;
+                this.btnMarcas[i].Click += new System.EventHandler(this.BtnMarca_Click);
+                
+                // Configuración para mejor visualización de logos
+                this.btnMarcas[i].TextImageRelation = TextImageRelation.ImageAboveText;
+                this.btnMarcas[i].ImageAlign = ContentAlignment.MiddleCenter;
+                this.btnMarcas[i].TextAlign = ContentAlignment.BottomCenter;
+                
+                this.tableLayoutPanel1.Controls.Add(this.btnMarcas[i], i % 4, i / 4);
+            }
+        }
+
+        #endregion
+    }
+}
